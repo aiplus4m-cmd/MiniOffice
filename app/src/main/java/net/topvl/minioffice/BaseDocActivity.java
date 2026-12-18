@@ -80,8 +80,17 @@ public abstract class BaseDocActivity extends Activity {
 
     protected void startLoad() {
         showProgress(true);
-        Ui.bg(this, () -> parse(readBytes()), r -> {
+        Ui.bg(this, () -> {
+            byte[] d = readBytes();
+            FileKind s = FileKind.sniff(d);
+            if (s.isStrong() && s.activity() != getClass()) return s;
+            return parse(d);
+        }, r -> {
             showProgress(false);
+            if (r instanceof FileKind) {
+                forwardTo((FileKind) r);
+                return;
+            }
             try {
                 show(r);
                 Recents.add(this, uri, name, kind);
@@ -92,6 +101,22 @@ public abstract class BaseDocActivity extends Activity {
             showProgress(false);
             Ui.error(this, getString(R.string.cannot_open, Ui.message(e)), true);
         });
+    }
+
+    /** The file turned out to be another kind: hand it to the right viewer. */
+    protected void forwardTo(FileKind k) {
+        Intent i = new Intent(this, k.activity());
+        i.setData(uri);
+        i.putExtra(EXTRA_KIND, k.name());
+        i.putExtra(EXTRA_NAME, name);
+        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                | (getIntent().getFlags() & Intent.FLAG_GRANT_WRITE_URI_PERMISSION));
+        try {
+            startActivity(i);
+        } catch (Exception e) {
+            Ui.toast(this, Ui.message(e));
+        }
+        finish();
     }
 
     protected byte[] readBytes() throws Exception {

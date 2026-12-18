@@ -67,7 +67,11 @@ public final class WebHelper {
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
                 Uri u = Uri.parse(url);
                 if (HOST.equals(u.getHost())) return false;
-                if ("about".equals(u.getScheme()) || "data".equals(u.getScheme())) return false;
+                String sc = u.getScheme() == null ? "" : u.getScheme();
+                if ("about".equals(sc) || "data".equals(sc)) return false;
+                // Never hand local documents (content:, file:, intent:) to other apps.
+                if (!sc.equals("http") && !sc.equals("https") && !sc.equals("mailto") && !sc.equals("tel"))
+                    return true;
                 try {
                     a.startActivity(new Intent(Intent.ACTION_VIEW, u));
                 } catch (Exception ignored) {
@@ -77,7 +81,10 @@ public final class WebHelper {
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
-                return shouldOverrideUrlLoading(view, req.getUrl().toString());
+                Uri u = req.getUrl();
+                if (!HOST.equals(u.getHost()) && !req.hasGesture() && !"about".equals(u.getScheme()) && !"data".equals(u.getScheme()))
+                    return true; // automatic navigations never leave the app
+                return shouldOverrideUrlLoading(view, u.toString());
             }
 
             @Override

@@ -146,6 +146,7 @@ public enum FileKind {
             return UNKNOWN;
         }
         String head = new String(d, 0, Math.min(d.length, 512)).toLowerCase(Locale.ROOT);
+        if (head.startsWith("{\\rtf")) return DOC;
         if (head.contains("<fictionbook")) return FB2;
         if (head.contains("<html") || head.contains("<!doctype html")) return HTML;
         // Mostly printable → text
@@ -155,6 +156,35 @@ public enum FileKind {
             if (b < 9 || (b > 13 && b < 32 && b != 27)) bad++;
         }
         return bad * 50 < n ? TEXT : UNKNOWN;
+    }
+
+    /** True for kinds whose content signature is unambiguous (containers, PDF, ebooks). */
+    public boolean isStrong() {
+        switch (this) {
+            case PDF:
+            case DOCX:
+            case DOC:
+            case XLSX:
+            case XLS:
+            case PPTX:
+            case PPT:
+            case EPUB:
+            case FB2:
+            case MOBI:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    /** Pick the kind: a clear content signature wins over the file name, which wins over the MIME type. */
+    public static FileKind decide(FileKind byName, FileKind byMime, FileKind sniffed) {
+        if (sniffed != null && sniffed.isStrong()) {
+            return sniffed;
+        }
+        if (byName != UNKNOWN) return byName;
+        if (byMime != UNKNOWN) return byMime;
+        return sniffed == null ? UNKNOWN : sniffed;
     }
 
     public Class<?> activity() {

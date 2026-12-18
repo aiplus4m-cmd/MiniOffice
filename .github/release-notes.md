@@ -1,3 +1,10 @@
+## MiniOffice v1.0.1
+
+🇻🇳 Sửa lỗi mở tệp bằng "Mở bằng / Open with" từ ứng dụng khác (EPUB hiện mã XML, DOCX không mở được): nhận dạng loại tệp theo nội dung thay vì tên/MIME.
+🇬🇧 Fix opening files via "Open with" from other apps (EPUB shown as XML, DOCX not opening): the file kind is now detected from its content, not its name or MIME type.
+
+---
+
 ## MiniOffice v1.0.0
 
 🇻🇳 Phiên bản đầu tiên. Ứng dụng văn phòng siêu nhẹ (~270 KB), không cần Internet.
