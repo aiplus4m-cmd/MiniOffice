@@ -1,0 +1,56 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing: provide a keystore via environment variables (used by CI).
+// MINIOFFICE_KEYSTORE=path, MINIOFFICE_KEYSTORE_PASSWORD, MINIOFFICE_KEY_ALIAS, MINIOFFICE_KEY_PASSWORD
+def ksPath = System.getenv("MINIOFFICE_KEYSTORE")
+def hasReleaseKey = ksPath != null && new File(ksPath).exists()
+
+android {
+    namespace 'net.topvl.minioffice'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "net.topvl.minioffice"
+        minSdk 21
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            release {
+                storeFile file(ksPath)
+                storePassword System.getenv("MINIOFFICE_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("MINIOFFICE_KEY_ALIAS")
+                keyPassword System.getenv("MINIOFFICE_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig hasReleaseKey ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    dependenciesInfo {
+        includeInApk false
+        includeInBundle false
+    }
+}
