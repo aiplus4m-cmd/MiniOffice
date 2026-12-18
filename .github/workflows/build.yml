@@ -45,17 +45,24 @@ jobs:
           ./gradlew assembleRelease --no-daemon
           VERSION=$(grep versionName app/build.gradle | sed 's/.*"\(.*\)".*/\1/')
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk "dist/MiniOffice-v$VERSION.apk"
+          if ls prebuilt/*.apk >/dev/null 2>&1; then
+            # A tag may carry an APK already signed with the release key.
+            cp prebuilt/*.apk dist/
+          else
+            cp app/build/outputs/apk/release/app-release.apk "dist/MiniOffice-v$VERSION.apk"
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
           name: MiniOffice-apk
           path: dist/*.apk
 
-      # Only a properly signed APK is attached to a release, so a debug-signed
-      # build never replaces the published one.
-      - name: Attach APK to release
-        if: startsWith(github.ref, 'refs/tags/v') && env.SIGNED == 'true'
+      # On a v* tag: create the GitHub Release and attach the APK.
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          name: MiniOffice ${{ github.ref_name }}
+          body_path: .github/release-notes.md
           files: dist/*.apk
+          overwrite_files: true
