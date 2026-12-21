@@ -62,4 +62,9 @@
     <string name="sheet_name">Trang</string>
     <string name="formula_hint">Giá trị hoặc =công thức</string>
     <string name="open_link">Mở liên kết</string>
+    <string name="print">In</string>
+    <string name="print_chapter">In chương này</string>
+    <string name="print_sheet">In trang tính</string>
+    <string name="print_all_sheets">In tất cả trang tính</string>
+    <string name="print_unavailable">Thiết bị không hỗ trợ in</string>
 </resources>

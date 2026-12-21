@@ -36,7 +36,7 @@ import java.util.List;
 /** Viewer for Word, PowerPoint, FB2, MOBI, text and HTML; editor for .docx text. */
 public class DocViewerActivity extends BaseDocActivity {
     private static final int M_EDIT = 1, M_DONE = 2, M_CANCEL_EDIT = 3, M_FIND = 4, M_SAVE = 5, M_SAVE_AS = 6,
-            M_TEXT = 7, M_NIGHT = 8, M_SHARE = 9;
+            M_TEXT = 7, M_NIGHT = 8, M_SHARE = 9, M_PRINT = 10;
 
     private WebView web;
     private EditText editor;
@@ -418,7 +418,8 @@ public class DocViewerActivity extends BaseDocActivity {
         if (!fixedLayout) menu.add(0, M_TEXT, 4, R.string.text_size).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
         menu.add(0, M_NIGHT, 5, R.string.night_mode).setCheckable(true).setChecked(Ui.readerNight(this))
                 .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
-        if (uri != null) menu.add(0, M_SHARE, 6, R.string.share).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+        if (!editing) menu.add(0, M_PRINT, 6, R.string.print).setIcon(R.drawable.ic_print).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+        if (uri != null) menu.add(0, M_SHARE, 7, R.string.share).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
         return true;
     }
 
@@ -459,6 +460,9 @@ public class DocViewerActivity extends BaseDocActivity {
                 invalidateOptionsMenu();
                 return true;
             }
+            case M_PRINT:
+                Printer.web(this, web, name);
+                return true;
             case M_SHARE:
                 share();
                 return true;

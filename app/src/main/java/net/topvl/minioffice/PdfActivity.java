@@ -20,7 +20,7 @@ import java.io.OutputStream;
 
 /** PDF reader. */
 public class PdfActivity extends BaseDocActivity implements PdfView.Listener {
-    private static final int M_PAGE = 1, M_NIGHT = 2, M_SHARE = 3;
+    private static final int M_PAGE = 1, M_NIGHT = 2, M_SHARE = 3, M_PRINT = 4;
     private PdfView pdf;
     private TextView indicator;
     private File tempCopy;
@@ -159,7 +159,8 @@ public class PdfActivity extends BaseDocActivity implements PdfView.Listener {
     public boolean onCreateOptionsMenu(Menu menu) {
         menu.add(0, M_PAGE, 0, R.string.go_to_page).setIcon(R.drawable.ic_page).setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);
         menu.add(0, M_NIGHT, 1, R.string.night_mode).setIcon(R.drawable.ic_night).setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);
-        menu.add(0, M_SHARE, 2, R.string.share).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+        menu.add(0, M_PRINT, 2, R.string.print).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+        menu.add(0, M_SHARE, 3, R.string.share).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
         return true;
     }
 
@@ -175,6 +176,9 @@ public class PdfActivity extends BaseDocActivity implements PdfView.Listener {
                 pdf.setNight(n);
                 return true;
             }
+            case M_PRINT:
+                Printer.pdf(this, tempCopy != null ? android.net.Uri.fromFile(tempCopy) : uri, name);
+                return true;
             case M_SHARE:
                 share();
                 return true;

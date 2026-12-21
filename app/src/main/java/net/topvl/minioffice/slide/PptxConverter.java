@@ -129,7 +129,9 @@ public final class PptxConverter {
                         + ".s table{position:absolute;border-collapse:collapse;table-layout:fixed}"
                         + ".s td{border:1px solid #999;padding:3px 5px;vertical-align:top;overflow:hidden}"
                         + ".num{text-align:center;color:#666;font-size:12px;margin:-10px 0 10px 0}"
-                        + "body.night .num{color:#aaa}"));
+                        + "body.night .num{color:#aaa}"
+                        + "@media print{body{padding:0 !important}.sw{box-shadow:none !important;margin:0 auto !important;"
+                        + "page-break-inside:avoid;break-inside:avoid;page-break-after:always;break-after:page}.num{display:none}}"));
         sb.append("<body>");
         int n = 0;
         for (String path : slides) {

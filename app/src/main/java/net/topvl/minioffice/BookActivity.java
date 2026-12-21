@@ -23,7 +23,7 @@ import java.util.Locale;
 
 /** EPUB reader: one chapter at a time, table of contents, night mode, remembers position. */
 public class BookActivity extends BaseDocActivity {
-    private static final int M_TOC = 1, M_TEXT = 2, M_NIGHT = 3, M_SHARE = 4;
+    private static final int M_TOC = 1, M_TEXT = 2, M_NIGHT = 3, M_SHARE = 4, M_PRINT = 5;
     private WebView web;
     private TextView label;
     private EpubBook book;
@@ -69,7 +69,8 @@ public class BookActivity extends BaseDocActivity {
         String css = "html{-webkit-text-size-adjust:100%}"
                 + "body{margin:0 auto !important;padding:14px 18px 40px 18px !important;line-height:1.6 !important;max-width:48em;word-wrap:break-word}"
                 + "img,svg,video{max-width:100% !important;height:auto !important}"
-                + "pre{white-space:pre-wrap}";
+                + "pre{white-space:pre-wrap}"
+                + "@media print{html,body{background:#fff !important;color:#000 !important}body{max-width:none;padding:0 !important}}";
         if (Ui.readerNight(this))
             css += "html,body{background:#121212 !important;color:#ddd !important}"
                     + "*{color:inherit !important;background-color:transparent !important}a{color:#8ab4f8 !important}";
@@ -199,7 +200,8 @@ public class BookActivity extends BaseDocActivity {
         menu.add(0, M_TOC, 0, R.string.toc).setIcon(R.drawable.ic_toc).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
         menu.add(0, M_NIGHT, 1, R.string.night_mode).setIcon(R.drawable.ic_night).setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);
         menu.add(0, M_TEXT, 2, R.string.text_size).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
-        menu.add(0, M_SHARE, 3, R.string.share).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+        menu.add(0, M_PRINT, 3, R.string.print_chapter).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+        menu.add(0, M_SHARE, 4, R.string.share).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
         return true;
     }
 
@@ -223,6 +225,9 @@ public class BookActivity extends BaseDocActivity {
             }
             case M_TEXT:
                 textSize();
+                return true;
+            case M_PRINT:
+                if (book != null) Printer.web(this, web, name);
                 return true;
             case M_SHARE:
                 share();

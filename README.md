@@ -32,7 +32,7 @@ MiniOffice thay thế bộ ứng dụng Microsoft Office nặng nề trên đi�
 | **Ebook** `.epub`, `.fb2`, `.mobi` | Mục lục, chuyển chương, chỉnh cỡ chữ, nhớ vị trí đọc |
 | **Văn bản** `.txt`, `.html` | Xem |
 
-Ngoài ra: chế độ đọc ban đêm, danh sách tệp gần đây, mở tệp trực tiếp từ trình quản lý tệp / Zalo / Gmail / Drive, giao diện tiếng Việt và tiếng Anh.
+Ngoài ra: **in tài liệu** (máy in Wi-Fi/mạng hoặc "Lưu thành PDF") cho mọi định dạng, chế độ đọc ban đêm, danh sách tệp gần đây, mở tệp trực tiếp từ trình quản lý tệp / Zalo / Gmail / Drive, giao diện tiếng Việt và tiếng Anh.
 
 #### Hàm Excel được hỗ trợ
 `SUM`, `AVERAGE`, `MIN`, `MAX`, `COUNT`, `COUNTA`, `COUNTBLANK`, `COUNTIF`, `SUMIF`, `AVERAGEIF`, `SUMPRODUCT`, `PRODUCT`, `MEDIAN`, `IF`, `IFERROR`, `AND`, `OR`, `NOT`, `ROUND`, `ROUNDUP`, `ROUNDDOWN`, `INT`, `ABS`, `MOD`, `POWER`, `SQRT`, `SIGN`, `EXP`, `LN`, `LOG`, `LOG10`, `CEILING`, `FLOOR`, `PI`, `RAND`, `RANDBETWEEN`, `VLOOKUP`, `HLOOKUP`, `INDEX`, `MATCH`, `LEFT`, `RIGHT`, `MID`, `LEN`, `UPPER`, `LOWER`, `PROPER`, `TRIM`, `CONCAT`, `CONCATENATE`, `SUBSTITUTE`, `REPT`, `EXACT`, `FIND`, `SEARCH`, `TEXT`, `VALUE`, `TODAY`, `NOW`, `DATE`, `YEAR`, `MONTH`, `DAY`, `WEEKDAY`, `HOUR`, `MINUTE`, `SECOND`, `DAYS`, `ISBLANK`, `ISNUMBER`, `ISTEXT`, `ISERROR`, `ISNA`, `NA`, `TRUE`, `FALSE` — cùng các phép toán `+ - * / ^ & %` và so sánh.
@@ -66,7 +66,7 @@ MiniOffice replaces the heavy Microsoft Office apps on your phone with **a singl
 | **Ebooks** `.epub`, `.fb2`, `.mobi` | Table of contents, chapter navigation, text size, remembers your position |
 | **Text** `.txt`, `.html` | View |
 
-Also: night reading mode, recent files, open files straight from file managers, chat and mail apps, and English and Vietnamese UI.
+Also: **printing** (Wi-Fi/network printers or "Save as PDF") for every format, night reading mode, recent files, open files straight from file managers, chat and mail apps, and English and Vietnamese UI.
 
 The supported spreadsheet functions are listed in the Vietnamese section above.
 

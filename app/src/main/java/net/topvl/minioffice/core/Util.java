@@ -218,6 +218,9 @@ public final class Util {
                 + "body.night td,body.night th{border-color:#555}"
                 + "body.night a{color:#8ab4f8}"
                 + (extraCss == null ? "" : extraCss)
+                + "@media print{html,body,body.night{background:#fff !important;color:#000 !important}"
+                + "body.night td,body.night th{border-color:#999 !important}body.night a{color:#1a0dab !important}"
+                + "table,tr,img{page-break-inside:avoid;break-inside:avoid}}"
                 + "</style></head>";
     }
 }

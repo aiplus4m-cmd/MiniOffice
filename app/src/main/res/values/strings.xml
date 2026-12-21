@@ -64,4 +64,9 @@
     <string name="sheet_name">Sheet</string>
     <string name="formula_hint">Value or =formula</string>
     <string name="open_link">Open link</string>
+    <string name="print">Print</string>
+    <string name="print_chapter">Print chapter</string>
+    <string name="print_sheet">Print sheet</string>
+    <string name="print_all_sheets">Print all sheets</string>
+    <string name="print_unavailable">Printing is not available on this device</string>
 </resources>

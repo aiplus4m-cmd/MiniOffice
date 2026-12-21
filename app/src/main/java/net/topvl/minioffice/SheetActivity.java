@@ -31,7 +31,7 @@ import net.topvl.minioffice.sheet.XlsxIO;
 
 /** Spreadsheet viewer/editor: formula bar, grid, sheet tabs. */
 public class SheetActivity extends BaseDocActivity implements SheetView.Listener {
-    private static final int M_SAVE = 1, M_SAVE_XLSX = 2, M_CSV = 3, M_CLEAR = 4, M_GOTO = 5, M_FX = 6, M_SHARE = 7;
+    private static final int M_SAVE = 1, M_SAVE_XLSX = 2, M_CSV = 3, M_CLEAR = 4, M_GOTO = 5, M_FX = 6, M_SHARE = 7, M_PRINT = 8, M_PRINT_ALL = 9;
     private Workbook wb;
     private Sheet sheet;
     private SheetView grid;
@@ -353,7 +353,10 @@ public class SheetActivity extends BaseDocActivity implements SheetView.Listener
         menu.add(0, M_CLEAR, 3, R.string.clear_cell).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
         menu.add(0, M_SAVE_XLSX, 4, R.string.save_xlsx).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
         menu.add(0, M_CSV, 5, R.string.export_csv).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
-        if (uri != null) menu.add(0, M_SHARE, 6, R.string.share).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+        menu.add(0, M_PRINT, 6, R.string.print_sheet).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+        if (wb != null && wb.sheets.size() > 1)
+            menu.add(0, M_PRINT_ALL, 7, R.string.print_all_sheets).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+        if (uri != null) menu.add(0, M_SHARE, 8, R.string.share).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
         return true;
     }
 
@@ -390,6 +393,12 @@ public class SheetActivity extends BaseDocActivity implements SheetView.Listener
                 return true;
             case M_FX:
                 functionDialog();
+                return true;
+            case M_PRINT:
+            case M_PRINT_ALL:
+                if (wb != null) {
+                    Printer.html(this, Printer.sheetHtml(wb, name, item.getItemId() == M_PRINT ? wb.sheets.indexOf(sheet) : -1), name);
+                }
                 return true;
             case M_SHARE:
                 share();
